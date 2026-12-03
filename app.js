@@ -131,7 +131,8 @@
     const forceDemo = new URLSearchParams(location.search).get('demo') === '1';
     if (forceDemo || (IS_GITHUB_PAGES && !localStorage.getItem(STORAGE_KEY))) {
       try {
-        const response = await fetch(new URL('demo/atlas-demo.json', document.baseURI));
+        const sitePath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+        const response = await fetch(`${sitePath}demo/atlas-demo.json`);
         if (!response.ok) throw new Error('No se pudo cargar la demo.');
         const backup = await response.json();
         data = backup.data || backup;
