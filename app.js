@@ -176,8 +176,7 @@
     });
   }
   function mapImageBounds() {
-    const v = els.viewport.getBoundingClientRect(), img = els.mapScene.getBoundingClientRect();
-    return { left: img.left - v.left, top: img.top - v.top, width: img.width, height: img.height };
+    return { left: 0, top: 0, width: els.mapScene.offsetWidth, height: els.mapScene.offsetHeight };
   }
   function defaultSymbol(category) { return category === 'Lugar' ? '⌂' : category === 'Misión' ? '⚑' : category === 'Coleccionable' ? '✦' : category === 'Recurso' ? '◆' : category === 'NPC' ? '♙' : '⌖'; }
   function defaultMarkerColor(category) { return ({ Lugar: '#c3ef72', Coleccionable: '#58d6c0', 'Misión': '#ffbd69', Recurso: '#79b8ff', NPC: '#c69bff', Secreto: '#ff7e73', Personalizada: '#f48fb1' })[category] || '#c3ef72'; }
@@ -282,7 +281,7 @@
   function routeScreenPoint(point, bounds) { return `${bounds.left + point.x * bounds.width},${bounds.top + point.y * bounds.height}`; }
   function renderRoutes() {
     if (!els.routeLayer) return;
-    const width = els.viewport.clientWidth, height = els.viewport.clientHeight;
+    const width = els.mapScene.offsetWidth, height = els.mapScene.offsetHeight;
     els.routeLayer.setAttribute('viewBox', `0 0 ${width} ${height}`); els.routeLayer.innerHTML = '';
     const map = currentMap(); if (!map?.image || !width || !height) return;
     const bounds = mapImageBounds();
