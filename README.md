@@ -4,7 +4,7 @@ Atlas te permite organizar mapas de juegos, colocar puntos de interés, trazar r
 
 ## Demo
 
-La [demo en vivo](https://lornark.github.io/atlas-mapas/?demo=1) carga un mapa ficticio de Brumaria. Los cambios de la demo se guardan solo en el navegador que la visita; usa **Exportar respaldo** para llevar tus cambios a otro equipo.
+Abre [Atlas en vivo](https://lornark.github.io/atlas-mapas/). La app inicia vacía para que puedas crear tus propios mapas. Si quieres probarla con contenido de ejemplo, [descarga la demo ficticia de Brumaria](https://lornark.github.io/atlas-mapas/demo/atlas-demo.json) y luego usa **Importar respaldo** dentro de Atlas. Los cambios se guardan solo en el navegador que la visita; usa **Exportar respaldo** para llevarlos a otro equipo.
 
 ## Ejecutar Atlas en tu equipo
 

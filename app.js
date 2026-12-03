@@ -128,24 +128,6 @@
     els.leaveDialog.showModal();
   }
   async function loadProjectData() {
-    const forceDemo = new URLSearchParams(location.search).get('demo') === '1';
-    if (forceDemo || (IS_GITHUB_PAGES && !localStorage.getItem(STORAGE_KEY))) {
-      try {
-        const sitePath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
-        const response = await fetch(`${sitePath}demo/atlas-demo.json`);
-        if (!response.ok) throw new Error('No se pudo cargar la demo.');
-        const backup = await response.json();
-        data = backup.data || backup;
-        activeGame = data.games.find(game => game.id === data.activeGameId) || data.games[0] || null;
-        data.activeGameId = activeGame?.id || null;
-        activeMap = activeGame ? (activeGame.maps.find(map => map.id === activeGame.activeMapId) || activeGame.maps[0]) : null;
-        data.updatedAt ||= new Date().toISOString();
-        savedDataSnapshot = JSON.stringify(data); savedContentSnapshot = contentSnapshot(data); unsavedChanges = false;
-        try { localStorage.setItem(STORAGE_KEY, savedDataSnapshot); } catch { /* caché opcional */ }
-        updateSaveStatus(); render();
-        return;
-      } catch { /* Si la demo no está disponible, intenta abrir Atlas normalmente. */ }
-    }
     try {
       const response = await fetch('/api/data');
       if (!response.ok) throw new Error('Servidor local no disponible');
